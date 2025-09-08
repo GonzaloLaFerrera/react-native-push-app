@@ -33,10 +33,18 @@
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
         }
-      ]
+      ],
+      "expo-notifications"
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "a53304c2-38b3-41b3-92d3-2fc4aeba441b"
+      }
+    },
+    "owner": "gonzalo.laferrera"
   }
 }
