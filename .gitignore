@@ -36,4 +36,8 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
+#Expo Push Notification
+expo-push-notifications-27879-firebase-adminsdk-fbsvc-f14e422180.json
+google-services.json
+
 app-example
