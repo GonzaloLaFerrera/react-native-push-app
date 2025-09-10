@@ -1,6 +1,7 @@
 import Constants from 'expo-constants';
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
+import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 
@@ -97,6 +98,27 @@ export const usePushNotifications = () => {
     const [expoPushToken, setExpoPushToken] = useState('');
     const [notifications, setNotifications] = useState<Notifications.Notification[]>([]);
 
+    // Sugerencia de colega para navegación a otra ruta
+    useEffect(() => {
+
+        const checkInitialNotification = async () => {
+
+            const response = await Notifications.getLastNotificationResponseAsync();
+
+            const chatIdFromInitial = response?.notification?.request?.content?.data?.chatId;
+
+            if (chatIdFromInitial) {
+                router.push({
+                    pathname: '/chat/[id]',
+                    params: { id: String(chatIdFromInitial) },
+                });
+            }
+
+        };
+        checkInitialNotification();
+
+    }, []);
+
     useEffect(() => {
         if (areListenersReady) return;
 
@@ -111,12 +133,22 @@ export const usePushNotifications = () => {
 
         areListenersReady = true;
 
-        const notificationListener = Notifications.addNotificationReceivedListener(notification => {
-            setNotifications([notification, ...notifications]);
+        const notificationListener = Notifications.addNotificationReceivedListener((notification) => {
+            console.log({ notification });
+
+            setNotifications((prevNotifications) => [notification, ...prevNotifications]);
         });
 
         const responseListener = Notifications.addNotificationResponseReceivedListener(response => {
-            console.log(response);
+            // console.log(JSON.stringify(response, null, 2));
+            const chatId = response.notification.request.content.data?.chatId;
+
+            if (!chatId) return;
+            
+            router.push({
+                pathname: '/chat/[id]',
+                params: { id: String(chatId) },
+            });
         });
 
         return () => {

@@ -1,6 +1,6 @@
 import React from 'react';
-import { usePushNotifications } from '@/hooks/usePushNotifications';
 import { ThemedText } from '@/components/ThemedText';
+import { usePushNotifications } from '@/hooks/usePushNotifications';
 import { FlatList, View } from 'react-native';
 
 const PushApp = () => {
